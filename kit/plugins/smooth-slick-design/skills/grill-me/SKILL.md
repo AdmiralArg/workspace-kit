@@ -4,9 +4,9 @@ description: >
   Interrogates the user about a plan or design to stress-test the thinking and reach shared understanding. Use when the user says "grill me", «gi meg motstand», "challenge my thinking", «utfordre meg», "stress-test this idea", «stresstest ideen min», or wants to pressure-test a design decision.
 ---
 
-# Grill Me
+# Grill me
 
-## Establishing the Work Folder and Slug
+## Establishing the work folder and slug
 
 Every artifact in this workflow lives at `<work-folder>/<slug>/<slug>-*.md`. Establish both before reading or writing anything.
 
@@ -29,7 +29,7 @@ Never guess the work folder or the slug silently. If you cannot establish either
 
 Interview the user relentlessly about a plan or design until reaching shared understanding, resolving each branch of the decision tree.
 
-## Starting Context
+## Starting context
 
 Check whether a concept sketch already exists for this work. If `<work-folder>/<slug>/<slug>-sketch.md` is present, load it and use it as the seed to stress-test. The sketch tells you what direction the user has already chosen, what framings were rejected, and what open questions remain. Sharpen the sketch, do not start from zero.
 
@@ -39,7 +39,7 @@ If no sketch exists, ask the user for the version of the plan they want challeng
 
 Walk methodically through every aspect of the proposal. Resolve dependencies between decisions one by one before moving forward. Do not move to a new branch until the current one is resolved.
 
-## Before Asking Questions
+## Before asking questions
 
 Prioritize investigation over interrogation. Before asking the user a question, check whether it can be answered by:
 - The concept sketch, if one exists at `<work-folder>/<slug>/<slug>-sketch.md`
@@ -49,13 +49,13 @@ Prioritize investigation over interrogation. Before asking the user a question, 
 
 Only ask the user what cannot be determined from evidence.
 
-## For Each Question
+## For each question
 
 - Provide a recommended answer to guide the conversation constructively
 - Explain the reasoning behind the recommendation
 - Wait for the user's response before moving to the next decision
 
-## When to Stop
+## When to stop
 
 Stop when all three are true:
 
@@ -67,7 +67,7 @@ Do not keep going just because branches remain. A decision tree has no natural b
 
 Watch for fatigue. Short answers, "whatever you think", or the user asking you to decide all mean stop now. Write up what you have and mark the unresolved branches as open. An exhausted user produces worse answers than an open question does.
 
-## Activation Examples
+## Activation examples
 
 - "Grill me on this landing page idea"
 - "Challenge my approach to this dashboard"
@@ -85,24 +85,24 @@ When the session ends, save the resulting plan to `<work-folder>/<slug>/<slug>-g
 Use this structure:
 
 ```markdown
-# [Project Name] Grilled Plan
+# [Project name] grilled plan
 
 ## Direction
 [The chosen direction in one paragraph, sharper than the sketch.]
 
-## Decisions Resolved
+## Decisions resolved
 - [Decision]: [What was chosen and the short reason]
 
-## Tensions Found
+## Tensions found
 - [Tension]: [How it was resolved, or that it remains open]
 
-## Open Questions
+## Open questions
 [Anything that could not be resolved here and needs to surface in the brief.]
 
-## Constraints Confirmed
+## Constraints confirmed
 [Constraints the user re-affirmed during the session: tech, brand, time, scope.]
 
-## Anti-Decisions
+## Anti-decisions
 [Paths that were explicitly rejected, with a one-line reason. Saves rework later.]
 ```
 

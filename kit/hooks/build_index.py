@@ -11,8 +11,9 @@ document's header, or from the first line of prose under its title.
 
 With no option it writes `<work-folder>/index.md`. With `--check` it writes
 nothing, lists what is wrong and exits 1 if anything is: an index that no longer
-matches the folder, documents with no description, and documents too large to
-be read whole. No model, standard library only.
+matches the folder, documents with no description, documents too large to be
+read whole, and documents that still hold what a template or a chat left behind.
+No model, standard library only.
 """
 
 from __future__ import annotations
@@ -35,6 +36,44 @@ PLACEHOLDER = re.compile(r"^\[.*\]$")
 FIXED = ("README.md", "context.md", "decisions.md")
 # Every index this script writes says so. An index.md without it is someone's own, and is left alone.
 MARK = "`.workspace-kit/hooks/build_index.py`"
+
+# What a finished document should not still hold. Each is a mark a script can see
+# without judging the prose: a template's blank that was never filled, a line
+# written to the person in the chat, a date nobody filled in, and what a chatbot
+# leaves behind in a link or in the text. Code is never looked at.
+SQUARE = re.compile(r"(?<![!\[\]\\])\[([^\[\]]+)\](?![(\[])")
+CODE_SPAN = re.compile(r"`[^`]*`")
+LINK_LABEL = re.compile(r"^ {0,3}\[([^\[\]]+)\]:\s")
+MARKERS = re.compile(r"^(?:#{1,6}\s+|>\s*|[-*+]\s+|\d+[.)]\s+)+")
+LETTER = re.compile(r"[^\W\d_]")
+BLANK_DATE = re.compile(r"\b(?:\d{4}|YYYY)-(?:\d{2}|XX|MM)-(?:XX|DD)\b")
+CHAT_TAG = re.compile(r"[?&](utm_source=(?:openai|chatgpt\.com|copilot\.com)|referrer=grok\.com)", re.I)
+CHAT_MARKUP = re.compile(r"oaicite|as an ai language model|as a large language model", re.I)
+# How a chat reply opens and closes, in English and Norwegian. Checked only on the
+# first and the last line of running text, where a pasted reply shows.
+# \u00f8 is o with a stroke, \u00e5 is a with a ring.
+OPENING = re.compile(
+    r"^(?:(?:sure|certainly|of course|absolutely|great question|selvf\u00f8lgelig|klart)[,!.:]"
+    r"|(?:here is|here's|here are|below is|her er|nedenfor er|nedenfor finner du|under finner du)\s)", re.I)
+CLOSING = re.compile(
+    r"let me know|hope this helps|would you like me to|do you want me to|feel free to ask"
+    r"|is there anything else|si ifra|gi beskjed om du|vil du at jeg|\u00f8nsker du at jeg"
+    r"|h\u00e5per dette hjelper", re.I)
+MAX_QUOTE = 60
+# What a transcript or a quotation puts in brackets on purpose: a sound, a gap,
+# an editor's mark or who is speaking, alone or with a number or a time after it.
+# These are not a template's blanks. \u00f8 is o with a stroke.
+SPOKEN = re.compile(
+    r"^(?:laughter|laughs|laughing|applause|inaudible|unintelligible|unclear|crosstalk|overlapping"
+    r"|pause|silence|music|sighs|coughs|sic|redacted|speaker|interviewer|interviewee|respondent"
+    r"|participant|moderator|latter|ler|applaus|uh\u00f8rlig|uklart|utydelig|stillhet|musikk"
+    r"|sladdet|avbrutt|intervjuer|informant|deltaker|deltager)(?:[\W\d]+)?$", re.I)
+# A project's context.md is a form that fills up as the project learns. A field
+# in it that still reads as the template wrote it is a question nobody has
+# answered yet, which is where the rules send what is not known. It is not
+# reported. The template is looked for where setup puts it, then in the kit.
+FORM = "context.md"
+FORM_SOURCES = (("..", "templates", "project"), ("..", "template", "project"))
 
 
 def is_ours(text: str) -> bool:
@@ -59,22 +98,136 @@ def read_header(lines: list[str]) -> tuple[dict, int]:
     return {}, 0  # never closed: not a header
 
 
-def first_prose(lines: list[str]) -> str:
-    """The first line of running text: not a heading, a table, a list, code or a placeholder."""
+def outside_code(lines: list[str], start: int = 0):
+    """Every line that is not code or empty, from `start` on, with its number in the file."""
     in_code = False
-    for line in lines:
+    for number, line in enumerate(lines[start:], start=start + 1):
         text = line.strip()
         if text.startswith("```"):
             in_code = not in_code
             continue
         if in_code or not text or line.startswith("    "):
             continue
+        yield number, text
+
+
+def running_text(lines: list[str], start: int = 0):
+    """The lines of running text: not a heading, a table, a list or code."""
+    for number, text in outside_code(lines, start):
         if text[0] in "#|><" or text == "---" or re.match(r"([-*+]|\d+[.)])\s", text):
             continue
-        if PLACEHOLDER.match(text):
-            continue
-        return text
+        yield number, text
+
+
+def first_prose(lines: list[str]) -> str:
+    """The first line of running text that is not a placeholder."""
+    for _, text in running_text(lines):
+        if not PLACEHOLDER.match(text):
+            return text
     return ""
+
+
+def blanks(text: str, labels: set[str]) -> list[str]:
+    """The bracketed pieces of one line that read as a template's blank.
+
+    A blank stands alone in its line, list item, table cell or bold, opens a
+    heading, or is three words or more after a colon or with a capital first.
+    Links, footnotes, checkboxes, numbers, a few words in brackets inside a
+    sentence and what a transcript marks in brackets are left alone, since
+    people write those too.
+    """
+    if LINK_LABEL.match(text):
+        return []
+    heading = text.startswith("#")
+    units = text.strip("|").split("|") if text.startswith("|") else [MARKERS.sub("", text)]
+    found = []
+    for unit in units:
+        bare = unit.strip().strip("*_").rstrip(".,:;").strip()
+        for match in SQUARE.finditer(unit):
+            inner = match.group(1).strip()
+            if inner.lower() in ("", "x") or inner[0] == "^" or inner.casefold() in labels:
+                continue
+            if not LETTER.search(inner) or SPOKEN.match(inner):
+                continue
+            before, after = unit[:match.start()], unit[match.end():]
+            alone = bare == match.group(0)
+            in_bold = before.endswith(("*", "_")) and after.startswith(("*", "_"))
+            opens_heading = heading and not before.strip("*_ ")
+            long = len(inner.split()) >= 3 and (before.rstrip().endswith(":") or inner[0].isupper())
+            if alone or in_bold or opens_heading or long:
+                found.append(match.group(0))
+    return found
+
+
+def form_fields() -> frozenset[str]:
+    """The blanks of the template a project's context.md starts from, as they are written."""
+    if form_fields.found is None:
+        here = os.path.dirname(os.path.abspath(__file__))
+        form_fields.found = frozenset()
+        for parts in FORM_SOURCES:
+            path = os.path.join(here, *parts, FORM)
+            if os.path.isfile(path):
+                with open(path, encoding="utf-8", errors="replace") as f:
+                    form_fields.found = frozenset(m.group(0) for m in SQUARE.finditer(f.read()))
+                break
+    return form_fields.found
+
+
+form_fields.found = None
+
+
+def quote(text: str) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= MAX_QUOTE else text[:MAX_QUOTE].rsplit(" ", 1)[0] + "..."
+
+
+def leftovers(lines: list[str], body: int = 0, open_fields: frozenset[str] = frozenset()) -> list[str]:
+    """What a template or a chat left behind in a document, one note for each kind.
+
+    `open_fields` are blanks the document is allowed to keep: the fields of a
+    form nobody has an answer to yet. A heading is never one of them, since a
+    title is known from the start.
+    """
+    labels = {m.group(1).strip().casefold() for m in map(LINK_LABEL.match, lines) if m}
+    empty: list[tuple[int, str]] = []
+    dates: list[tuple[int, str]] = []
+    tags: list[tuple[int, str]] = []
+    markup: list[tuple[int, str]] = []
+    for number, raw in outside_code(lines):
+        text = CODE_SPAN.sub(" ", raw)
+        here = blanks(text, labels)
+        empty += [(number, piece) for piece in here if raw.startswith("#") or piece not in open_fields]
+        for piece in here:
+            text = text.replace(piece, " ")
+        dates += [(number, m.group(0)) for m in BLANK_DATE.finditer(text)]
+        tags += [(number, m.group(1)) for m in CHAT_TAG.finditer(text)]
+        markup += [(number, m.group(0)) for m in CHAT_MARKUP.finditer(text)]
+
+    def more(hits: list) -> str:
+        return f", and {len(hits) - 1} more" if len(hits) > 1 else ""
+
+    notes: list[str] = []
+    if len(empty) == 1:
+        notes.append(f"a placeholder from a template is still there on line {empty[0][0]}: {quote(empty[0][1])}")
+    elif empty:
+        notes.append(f"{len(empty)} placeholders from a template are still there, "
+                     f"the first on line {empty[0][0]}: {quote(empty[0][1])}")
+    prose = list(running_text(lines, body))
+    chat = []
+    if prose and OPENING.match(prose[0][1]):
+        chat.append(prose[0])
+    if prose and CLOSING.search(prose[-1][1]) and prose[-1] not in chat:
+        chat.append(prose[-1])
+    for number, text in chat:
+        notes.append(f"line {number} is written to the person in the chat, not to a reader: \"{quote(text)}\"")
+    if dates:
+        notes.append(f"line {dates[0][0]} has a date that was never filled in: {dates[0][1]}{more(dates)}")
+    if tags:
+        notes.append(f"line {tags[0][0]} has a link that came through a chatbot ({tags[0][1]}){more(tags)}. "
+                     "Check that the page says what the document says, then drop the tag")
+    if markup:
+        notes.append(f"line {markup[0][0]} holds a chatbot's own words or markup: {markup[0][1]}{more(markup)}")
+    return notes
 
 
 def shorten(text: str) -> str:
@@ -98,6 +251,7 @@ def describe(path: str) -> dict:
         "date": header.get("date", ""),
         "status": header.get("status", "").lower(),
         "size": len(data),
+        "leftovers": leftovers(lines, body, form_fields() if os.path.basename(path) == FORM else frozenset()),
     }
 
 
@@ -192,6 +346,7 @@ def problems(settings: dict, groups: list[tuple[str, list[tuple[str, dict]]]]) -
                 found.append(f"{path}: no header, the description is taken from the first line of text")
             if facts["size"] > LARGE:
                 found.append(f"{path}: {facts['size'] // 1000} KB, too large to be read whole, split it")
+            found += [f"{path}: {note}" for note in facts["leftovers"]]
     log_path = os.path.join(settings["root"], settings["work_folder"], LOG_NAME)
     if os.path.isfile(log_path) and os.path.getsize(log_path) > LARGE:
         found.append(f"{settings['work_folder']}/{LOG_NAME}: {os.path.getsize(log_path) // 1000} KB, "
@@ -221,7 +376,8 @@ def main(argv: list[str] | None = None) -> int:
         for line in found:
             say(line)
         if not found:
-            say("The index matches the folder, and every document has a description.")
+            say("The index matches the folder, every document has a description, "
+                "and none holds what a template or a chat left behind.")
         return 1 if found else 0
     top = os.path.join(settings["root"], settings["work_folder"])
     if not os.path.isdir(top):

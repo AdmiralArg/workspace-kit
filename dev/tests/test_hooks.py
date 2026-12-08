@@ -383,6 +383,81 @@ class BuildIndexTest(unittest.TestCase):
         found = build_index.problems(self.settings, build_index.collect(self.settings))
         self.assertTrue(any(l.startswith("work/alpha/big.md: ") and "too large" in l for l in found), found)
 
+    def notes(self, text: str) -> list[str]:
+        self.put("alpha/page.md", text)
+        found = build_index.problems(self.settings, build_index.collect(self.settings))
+        return [l.split(": ", 1)[1] for l in found if l.startswith("work/alpha/page.md: ") and "no header" not in l]
+
+    def test_check_counts_the_blanks_a_template_left(self):
+        found = self.notes("---\ndescription: [One line: the question this document answers.]\n"
+                           "date: 2026-11-01\nstatus: current\n---\n\n# [Title]\n\nReal text.\n\n"
+                           "| Role | Person |\n|---|---|\n| [role] | Kari |\n\n- **[Term]**: defined here.\n")
+        self.assertEqual(found, ["4 placeholders from a template are still there, the first on line 2: "
+                                     "[One line: the question this document answers.]"], found)
+        one = self.notes("---\ndescription: A page\n---\n\n# Page\n\nReal text.\n\n- [question]\n")
+        self.assertEqual(one, ["a placeholder from a template is still there on line 9: [question]"])
+
+    def test_check_leaves_alone_the_brackets_people_write(self):
+        self.assertEqual(self.notes(
+            "---\ndescription: A page\n---\n\n# Page\n\n"
+            "It costs 99 [1]. See [the brief](brief.md), [the notes][n1] and [[a wiki link]].[^1]\n"
+            "She said the box [sic] and [the old remote] were slow.\n\n- [ ] open\n- [x] done\n\n"
+            "[n1]: notes.md\n\nWrite the date as `YYYY-MM-DD`, in a line like `[Short title]`.\n\n"
+            "    ### [Short title]\n    [YYYY-MM-DD], status: accepted\n\n```\n[Anything at all in here]\n```\n"), [])
+
+    def test_check_leaves_alone_what_a_transcript_marks_in_brackets(self):
+        self.assertEqual(self.notes(
+            "---\ndescription: A call\n---\n\n# Call\n\n[Speaker 1]\n\nWe tried it on the old box.\n\n"
+            "[laughter]\n\n[inaudible 00:12:31]\n\n- [Latter]\n- [uh\u00f8rlig]\n\n| Who | What |\n|---|---|\n"
+            "| Kari | [pause] |\n"), [])
+        self.assertEqual(self.notes("---\ndescription: A page\n---\n\n# Page\n\n[Music genre]\n"),
+                         ["a placeholder from a template is still there on line 7: [Music genre]"])
+
+    def test_check_does_not_report_the_open_fields_of_a_project_context(self):
+        form = (Path(build_index.__file__).parent.parent / "template" / "project" / "context.md").read_text(
+            encoding="utf-8")
+
+        def found() -> list[str]:
+            lines = build_index.problems(self.settings, build_index.collect(self.settings))
+            return [l.split(": ", 1)[1] for l in lines if l.startswith("work/alpha/context.md: ")]
+
+        self.put("alpha/context.md", form)
+        self.assertEqual(found(), ["no description",
+                                   "a placeholder from a template is still there on line 1: [Project name]"])
+        started = form.replace("[Project name]", "Alpha").replace(
+            "[One sentence that defines the project.]", "The billing redesign.")
+        self.put("alpha/context.md", started)
+        self.assertEqual(found(), [])
+        added = started + "\n## Budget\n\n[Amount and who approved it]\n"
+        self.put("alpha/context.md", added)
+        self.assertEqual(found(), [f"a placeholder from a template is still there on line {added.count(chr(10))}: "
+                                   "[Amount and who approved it]"])
+        self.put("alpha/page.md", "---\ndescription: A page\n---\n\n# Page\n\n- [question]\n")
+        lines = build_index.problems(self.settings, build_index.collect(self.settings))
+        self.assertTrue(any(l.startswith("work/alpha/page.md: a placeholder") for l in lines), lines)
+
+    def test_check_finds_a_reply_pasted_in_as_a_document(self):
+        found = self.notes("---\ndescription: A page\n---\n\nHere is the brief you asked for:\n\n# Brief\n\n"
+                           "The middle is fine. Here is why.\n\nLet me know if you want changes.\n")
+        self.assertEqual(found, [
+            'line 5 is written to the person in the chat, not to a reader: "Here is the brief you asked for:"',
+            'line 11 is written to the person in the chat, not to a reader: "Let me know if you want changes."'])
+        norwegian = self.notes("---\ndescription: A page\n---\n\n# Notat\n\nSelvf\u00f8lgelig! Dette er notatet.\n\n"
+                               "Innhold.\n\nVil du at jeg skal utdype noe?\n")
+        self.assertEqual([l.split(" is written")[0] for l in norwegian], ["line 7", "line 11"])
+        self.assertEqual(self.notes("---\ndescription: A page\n---\n\n# Notat\n\nKlart spr\u00e5k er et m\u00e5l.\n\n"
+                                    "Gi beskjed til vakten ved feil.\n"), [])
+
+    def test_check_finds_blank_dates_and_what_a_chatbot_leaves_in_a_link(self):
+        found = self.notes("---\ndescription: A page\n---\n\n# Page\n\nIt ships 2026-XX-XX, or 2026-12-XX.\n\n"
+                           "- [The source](https://a.example/x?utm_source=chatgpt.com)\n"
+                           "- A claim :contentReference[oaicite:1]{index=1}\n\nIt shipped 2026-11-03.\n")
+        self.assertEqual(found, [
+            "line 7 has a date that was never filled in: 2026-XX-XX, and 1 more",
+            "line 9 has a link that came through a chatbot (utm_source=chatgpt.com). "
+            "Check that the page says what the document says, then drop the tag",
+            "line 10 holds a chatbot's own words or markup: oaicite"])
+
     def test_an_index_written_by_hand_is_left_alone(self):
         (self.root / "workspace.yaml").write_text("work_folder: work\n", encoding="utf-8")
         self.put("index.md", "# My own index\n")

@@ -4,9 +4,9 @@ description: >
   Runs the full design workflow in sequence: riff, grill-me, brief, information architecture, tokens, tasks, review. Use when the user says "run the design flow", «kjør designflyten», "start the design process", «ta meg gjennom hele løpet», or wants to go from a loose idea to a reviewed design step by step.
 ---
 
-# Design Flow
+# Design flow
 
-## Establishing the Work Folder and Slug
+## Establishing the work folder and slug
 
 Every artifact in this workflow lives at `<work-folder>/<slug>/<slug>-*.md`. Establish both before reading or writing anything.
 
@@ -31,30 +31,30 @@ Orchestrate the complete design workflow as a guided sequence through seven phas
 
 The flow is designed to be paused and resumed. Phases 1 through 6 produce planning and design-foundation artifacts; phase 7 (review) usually runs after the user has done the actual design work in their tool of choice.
 
-## The Sequence
+## The sequence
 
 1. **Riff (optional)** - Shape a loose idea into a sketch. Skip if the user already has a sharp concept.
-2. **Grill Me** - Stress-test the chosen direction and resolve open questions.
-3. **Design Brief** - Document the project specifically and concretely.
-4. **Information Architecture** - Define how the experience flows and behaves.
-5. **Design Tokens** - Establish the visual foundation for use in the design tool.
-6. **Brief to Tasks** - Plan the design work as an ordered checklist.
-7. **Design Review** - Critique what was produced against the brief, IA, tokens, and tasks. Usually runs after the user has done design work outside the flow.
+2. **Grill me** - Stress-test the chosen direction and resolve open questions.
+3. **Design brief** - Document the project specifically and concretely.
+4. **Information architecture** - Define how the experience flows and behaves.
+5. **Design tokens** - Establish the visual foundation for use in the design tool.
+6. **Brief to tasks** - Plan the design work as an ordered checklist.
+7. **Design review** - Critique what was produced against the brief, IA, tokens, and tasks. Usually runs after the user has done design work outside the flow.
 
-## Before Starting
+## Before starting
 
 Check for `<work-folder>/<slug>/<slug>-recommendation.md` first. If it exists, the user has already run the concept flow (`concept-flow`) and the direction is chosen and already stress-tested. Default to skipping phase 1 and phase 2, say why, and confirm. Do not re-litigate a decision the concept flow already made.
 
 Present the full sequence to the user. Ask which phases to skip. Common skip patterns:
-- Skip Riff if the user already has a sharp concept
-- Skip Grill Me if the user already has clarity and a written plan
-- Skip Information Architecture for single components or isolated UI
-- Skip Design Tokens if the project already has an established brand or token system
+- Skip the riff phase if the user already has a sharp concept
+- Skip the grill-me phase if the user already has clarity and a written plan
+- Skip the information architecture phase for single components or isolated UI
+- Skip the design tokens phase if the project already has an established brand or token system
 - Always pause before phase 7; review usually comes later
 
 Confirm the project slug before starting. The slug is used in every artifact filename.
 
-## During Each Phase
+## During each phase
 
 1. Announce the phase with its expected output and filename
 2. Load and follow the corresponding skill completely. Do not summarize or abbreviate.
@@ -62,19 +62,19 @@ Confirm the project slug before starting. The slug is used in every artifact fil
 4. Confirm with the user before proceeding
 5. Check whether prior outputs affect upcoming work before moving forward
 
-## Mid-Flow Returns
+## Mid-flow returns
 
 If the user resumes an interrupted flow, scan `<work-folder>/<slug>/` for completed artifacts. Identify the last completed phase and resume from the next incomplete one. Expected artifact filenames:
 
 - Phase 1 (Riff): `<slug>-sketch.md`
-- Phase 2 (Grill Me): `<slug>-grilled-plan.md`
-- Phase 3 (Design Brief): `<slug>-brief.md`
-- Phase 4 (Information Architecture): `<slug>-ia.md`
-- Phase 5 (Design Tokens): `<slug>-tokens.md`
-- Phase 6 (Brief to Tasks): `<slug>-tasks.md`
-- Phase 7 (Design Review): `<slug>-review.md` plus a `screenshots/` directory
+- Phase 2 (Grill me): `<slug>-grilled-plan.md`
+- Phase 3 (Design brief): `<slug>-brief.md`
+- Phase 4 (Information architecture): `<slug>-ia.md`
+- Phase 5 (Design tokens): `<slug>-tokens.md`
+- Phase 6 (Brief to tasks): `<slug>-tasks.md`
+- Phase 7 (Design review): `<slug>-review.md` plus a `screenshots/` directory
 
-## Pause Before Review
+## Pause before review
 
 Phase 7 is not continuous with phases 1 through 6. After phase 6 completes, the tasks list is ready and the user goes off to do the actual design work in their tool of choice (Figma, Paper Design, Penpot, Sketch, paper, somewhere else). Tell the user this explicitly:
 
@@ -82,7 +82,7 @@ Phase 7 is not continuous with phases 1 through 6. After phase 6 completes, the 
 
 Do not auto-trigger phase 7.
 
-## Activation Examples
+## Activation examples
 
 - "Run the design flow"
 - "Start the design process"

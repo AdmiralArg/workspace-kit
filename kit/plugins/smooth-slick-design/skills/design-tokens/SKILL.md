@@ -4,9 +4,9 @@ description: >
   Establishes the visual foundation (color, spacing, typography, motion, surface-specific values) for use in a design tool. Mockup-focused, production code only on request. Use when the user says "generate design tokens", «lag designtokens», "set up the design system", «sett opp designsystemet», or wants to lock the visual vocabulary before designing screens.
 ---
 
-# Design Tokens
+# Design tokens
 
-## Establishing the Work Folder and Slug
+## Establishing the work folder and slug
 
 Every artifact in this workflow lives at `<work-folder>/<slug>/<slug>-*.md`. Establish both before reading or writing anything.
 
@@ -31,15 +31,15 @@ Establish the visual foundation that screens will be designed from: color, spaci
 
 This skill produces mockup-ready tokens by default. Only generate code-ready tokens (CSS variables, Tailwind config, JSON, etc.) when the user explicitly asks for that depth.
 
-## Inputs to Load First
+## Inputs to load first
 
-1. **Design brief**: `<work-folder>/<slug>/<slug>-brief.md`. The Brand and Visual System section tells you whether tokens should be derived from an existing brand or invented from scratch. The Usage Context section tells you what surface-specific values matter.
+1. **Design brief**: `<work-folder>/<slug>/<slug>-brief.md`. The "Brand and visual system" section tells you whether tokens should be derived from an existing brand or invented from scratch. The "Usage context" section tells you what surface-specific values matter.
 2. **Sketch and the grilled plan**, if present: useful for tensions about visual direction that were already debated.
 3. **No codebase scan.** This skill does not generate code by default. If the user explicitly asks for code-ready tokens, ask once whether a codebase exists and what conventions to follow. Do not scan unprompted.
 
 ## Process
 
-### 1. Confirm Workflow
+### 1. Confirm workflow
 Before generating tokens, ask the user two short questions. The answers determine output format and handoffs.
 
 1. **Where are you designing this?**
@@ -53,19 +53,19 @@ Before generating tokens, ask the user two short questions. The answers determin
 
 Default to mockup unless the user picks otherwise. Do not over-deliver.
 
-### 2. Use the Brand if One Exists
-If the brief's Brand and Visual System section names a brand source (Figma library URL, brand.zip, design-system.zip, brand guideline doc, Claude Design file), tokens should be derived from the brand, not invented:
+### 2. Use the brand if one exists
+If the brief's "Brand and visual system" section names a brand source (Figma library URL, brand.zip, design-system.zip, brand guideline doc, Claude Design file), tokens should be derived from the brand, not invented:
 - Pull color, type, spacing, radii, and motion from the brand source
 - Note which values are missing from the brand and need filling (dark mode is the most common gap)
 - Do not propose a parallel system
 
 If no brand exists, proceed to interview the user.
 
-### 3. Define Tokens (if no brand)
+### 3. Define tokens (if no brand)
 Walk through the categories below in order. Propose values and explain the reasoning before locking each in. Anchor decisions to the aesthetic direction in the brief, the audience, and the usage context.
 
-### 4. Apply Surface-Specific Adjustments
-The brief's Usage Context determines what extra tokens are needed:
+### 4. Apply surface-specific adjustments
+The brief's "Usage context" section determines what extra tokens are needed:
 - **TV or 10-foot UI**: larger base type sizes, generous spacing, strong focus styles, palette tuned for backlit displays viewed at distance, safe-area insets
 - **Mobile or touch**: minimum hit-target sizing reflected in spacing scale, thumb-friendly densities
 - **Desktop**: tighter density acceptable, hover plus keyboard focus styles needed
@@ -81,7 +81,7 @@ Then hand off based on workflow:
 - **Paper Design, Penpot, Sketch, paper, other**: the markdown spec is the deliverable. The user copies values into their tool.
 - **Code-ready (only when asked)**: also output `<slug>-tokens.json` (or the format the user specified) alongside the markdown.
 
-## Token Categories
+## Token categories
 
 Use semantic naming. Tokens describe role (background, text, accent, hover) rather than appearance (gray-100, blue-500).
 
@@ -122,14 +122,14 @@ Only include if the surface uses motion meaningfully and the user picked compone
 - Easing: in, out, in-out, optionally a spring
 - Always honor reduced motion: define the reduced-motion fallback for any meaningful animation
 
-### Surface-Specific Tokens
+### Surface-specific tokens
 Add only what the surface demands:
 - TV: focus glow size, focus animation duration, safe-area inset
 - Touch: minimum hit target
 - Desktop: hover transition, focus outline
 - Kiosk: idle dim level, timeout countdown style
 
-## Dark Mode Rules
+## Dark mode rules
 
 - Treat dark mode as a baseline. Do not invert light values.
 - Reduce contrast slightly. Pure white on pure black is harsh.

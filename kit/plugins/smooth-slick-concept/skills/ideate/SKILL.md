@@ -6,7 +6,7 @@ description: >
 
 # Ideate
 
-## Establishing the Work Folder and Slug
+## Establishing the work folder and slug
 
 Every artifact in this workflow lives at `<work-folder>/<slug>/<slug>-*.md`. Establish both before reading or writing anything.
 
@@ -29,11 +29,11 @@ Never guess the work folder or the slug silently. If you cannot establish either
 
 Generate multiple solution directions against a framed problem. The goal is breadth, not depth. Three to five rough directions, each distinct enough to be worth comparing. No winner yet.
 
-## Starting Context
+## Starting context
 
 Load `<work-folder>/<slug>/<slug>-problem-frame.md` if it exists. The problem frame is the constraint: every direction must plausibly solve the framed problem. If a direction doesn't address the problem statement, it doesn't belong here.
 
-Also check for `<work-folder>/<slug>/<slug>-landscape.md`. The "Parked Ideas" section from Explore may contain early solution thinking worth revisiting.
+Also check for `<work-folder>/<slug>/<slug>-landscape.md`. The "Parked ideas" section from Explore may contain early solution thinking worth revisiting.
 
 If no problem frame exists, ask the user to state the problem they're solving, then proceed. The directions will be looser without a frame, but the skill still works.
 
@@ -43,13 +43,13 @@ Divergent. Push for variety. The user's first instinct is usually the obvious so
 
 ## Process
 
-### 1. Start With What the User Already Has
+### 1. Start with what the user already has
 
 Ask: "Do you have a direction in mind already, or are we starting from scratch?"
 
 If they have one, capture it as Direction 1, then push beyond it. If not, generate a few starting provocations.
 
-### 2. Generate Directions
+### 2. Generate directions
 
 Aim for three to five meaningfully different directions. Not variations on a theme, but distinct approaches. Use provocations to push breadth:
 
@@ -66,15 +66,15 @@ For each direction, the user and the skill collaborate to sketch out:
 - What it trades off (what gets better, what gets worse or harder)
 - A rough sense of effort or complexity (light, medium, heavy)
 
-### 3. Keep It Rough
+### 3. Keep it rough
 
 Resist the temptation to refine any single direction. If the user starts going deep on one, note the detail and pull back: "Good, I've captured that. Let's keep moving to make sure we have enough directions on the table before we go deep on any of them."
 
-### 4. Include At Least One Surprise
+### 4. Include at least one surprise
 
 If all directions feel safe or incremental, add a provocative one. Flag it as such: "This one is deliberately left-field, but it might surface something useful." The point is to stretch the thinking, not necessarily to propose something viable.
 
-### 5. Write the Concept Spread
+### 5. Write the concept spread
 
 When three to five directions are on the table, write the artifact. Present all directions side by side with enough detail to compare them, but not so much that it feels like any one is the answer.
 
@@ -82,26 +82,26 @@ When three to five directions are on the table, write the artifact. Present all 
 
 Save to `<work-folder>/<slug>/<slug>-concepts.md`.
 
-## Concept Spread Template
+## Concept spread template
 
 ```markdown
-# [Project Name] Concept Spread
+# [Project name] concept spread
 
-## Problem Being Solved
+## Problem being solved
 [One-sentence reference to the problem frame. Link to the full problem frame doc.]
 
 ## Directions
 
-### Direction 1: [Short Name]
+### Direction 1: [Short name]
 **Core idea**: [Two to three sentences.]
 **How it addresses the problem**: [One sentence tying back to the problem frame.]
 **Tradeoffs**: [What gets better, what gets worse or harder.]
 **Effort sense**: [Light / medium / heavy, with a one-line reason.]
 
-### Direction 2: [Short Name]
+### Direction 2: [Short name]
 ...
 
-### Direction 3: [Short Name]
+### Direction 3: [Short name]
 ...
 
 (repeat for each direction, three to five total)
@@ -113,11 +113,11 @@ Save to `<work-folder>/<slug>/<slug>-concepts.md`.
 | [Name]    | [Yes/Partially/No]  | [L/M/H]| [One line]  |
 | ...       | ...                 | ...    | ...         |
 
-## Parked Details
+## Parked details
 [Any deep-dive thinking that came up during a specific direction but was too detailed for this phase. Captured so it's not lost.]
 ```
 
-## When to Stop
+## When to stop
 
 Stop when the user has three to five directions that feel genuinely different from each other. The spread does not have to be exhaustive. It has to be broad enough that the user is choosing between real alternatives, not just variations on the first thing they thought of.
 
