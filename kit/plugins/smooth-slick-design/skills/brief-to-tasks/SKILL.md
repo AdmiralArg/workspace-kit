@@ -4,9 +4,9 @@ description: >
   Turns a design brief into an ordered, designer-led task list. Each task says what must be decided and shown, with the deliverable form chosen per task. Use when the user says "break this brief into tasks", «bryt briefen ned i oppgaver», "create a task list", «lag en oppgaveliste», "what do I design first", or wants to turn design decisions into concrete work.
 ---
 
-# Brief to Tasks
+# Brief to tasks
 
-## Establishing the Work Folder and Slug
+## Establishing the work folder and slug
 
 Every artifact in this workflow lives at `<work-folder>/<slug>/<slug>-*.md`. Establish both before reading or writing anything.
 
@@ -29,7 +29,7 @@ Never guess the work folder or the slug silently. If you cannot establish either
 
 Convert a design brief into an ordered task checklist that the designer drives. Each task describes what needs to be decided and what needs to be shown. The deliverable form (mockup in a design tool, written spec, or both) is chosen per task to match the project, not forced into a single mold.
 
-## Inputs to Load First
+## Inputs to load first
 
 1. **Design brief**: `<work-folder>/<slug>/<slug>-brief.md`. The spine of the task list.
 2. **Information architecture**: `<work-folder>/<slug>/<slug>-ia.md`. Tells you which flows and screens to break down.
@@ -39,17 +39,17 @@ Convert a design brief into an ordered task checklist that the designer drives. 
 
 ## Process
 
-### 1. Confirm Project Identity
+### 1. Confirm project identity
 Read the brief. Confirm the slug, the audience, the usage context, and the success criteria. The task list is grounded in these.
 
-### 2. Decompose the Work
+### 2. Decompose the work
 Walk the IA's critical flows and identify what needs to be designed for each:
 - The screens or surfaces involved
 - The states each screen or surface can be in (loading, empty, partial, full, success, error, focused, selected, idle, etc.)
 - Cross-cutting interactions that aren't tied to a single screen (transitions, focus rules, surfacing rules, key data-presentation behaviors)
 - Edge cases that need an explicit decision
 
-### 3. Decide Deliverable Form Per Task
+### 3. Decide deliverable form per task
 For each task, decide the deliverable form. The choice depends on the project, not the skill:
 - **Mockup**: a screen or component in the user's design tool, with the relevant states
 - **Spec**: a written description, used when the behavior is the point and pixels are secondary (a focus rule, a surfacing rule, a data-presentation rule)
@@ -57,17 +57,17 @@ For each task, decide the deliverable form. The choice depends on the project, n
 
 When in doubt, default to whatever lets the next person (reviewer, dev, stakeholder) work with what you produce. Behaviors lean spec, screens lean mockup, anything going to a developer leans both.
 
-### 4. Sequence Strategically
+### 4. Sequence strategically
 Order tasks by:
 1. **Foundation first**: anything later tasks depend on. If tokens or core patterns are still open, those go before screens.
 2. **Highest-traffic flows first**: design the screens users actually see most.
 3. **Risk-first for uncertain items**: surface the design decisions that scare you early, while there is time to redo them.
 4. **Happy path before edge cases**: complete the main flow of a screen before chasing every state.
 
-### 5. Save Output
+### 5. Save output
 Save to `<work-folder>/<slug>/<slug>-tasks.md`. The filename must include the slug.
 
-## Task Format
+## Task format
 
 Each task captures enough that the designer can pick it up cold and know what to produce.
 
@@ -81,10 +81,10 @@ Each task captures enough that the designer can pick it up cold and know what to
 
 Keep one level of nesting. Group tasks under headings (Foundation, Screens, Behaviors, Edge Cases, Review) but do not nest tasks under each other.
 
-## Task List Structure
+## Task list structure
 
 ```markdown
-# [Project Name] Tasks
+# [Project name] tasks
 
 ## Foundation
 - [ ] [Foundation task]
@@ -101,7 +101,7 @@ Keep one level of nesting. Group tasks under headings (Foundation, Screens, Beha
 - [ ] [Cross-cutting behavior task: focus rules, surfacing rules, data-presentation rules]
   - ...
 
-## Edge Cases
+## Edge cases
 - [ ] [Edge case task: unusual states, error recovery flows, empty states with no fallback]
   - ...
 
@@ -118,7 +118,7 @@ Keep one level of nesting. Group tasks under headings (Foundation, Screens, Beha
 - Anti-decisions from the grilled plan must NOT show up as tasks. They were rejected for a reason.
 - Open questions from the brief should either become explicit decision-tasks or be resolved before tasks are written. Never silently ignored.
 
-## Activation Examples
+## Activation examples
 
 - "Break this brief into tasks"
 - "Create the task list from the IA"

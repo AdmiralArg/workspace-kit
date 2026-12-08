@@ -6,7 +6,7 @@ description: >
 
 # Riff
 
-## Establishing the Work Folder and Slug
+## Establishing the work folder and slug
 
 Every artifact in this workflow lives at `<work-folder>/<slug>/<slug>-*.md`. Establish both before reading or writing anything.
 
@@ -41,7 +41,7 @@ Be divergent before convergent. Generate options, raise tensions, propose framin
 4. **Capture what stuck**: As the user reacts, track which framings landed and which got rejected, and why.
 5. **Write the sketch**: When the conversation has produced a workable shape, save a short sketch to `<work-folder>/<slug>/<slug>-sketch.md`. The filename must include the slug so the file is self-identifying when shared.
 
-## Sketch Structure
+## Sketch structure
 
 Keep it short, four to eight short sections at most:
 
@@ -52,11 +52,11 @@ Keep it short, four to eight short sections at most:
 - **Open questions**: What still has to be decided
 - **Rejected angles**: Brief list of framings that came up and got cut, with one-line reasons (this saves rework later)
 
-## Before Asking Questions
+## Before asking questions
 
 Investigate before interrogating. Scan the codebase, design tokens, existing `<work-folder>/` artifacts, and any prior sketches for shared context. Only ask the user what evidence cannot answer.
 
-## Activation Examples
+## Activation examples
 
 - "Riff with me on a settings redesign"
 - "I have a loose idea for a notifications panel"
@@ -67,7 +67,7 @@ Investigate before interrogating. Scan the codebase, design tokens, existing `<w
 - "Help me bounce some concepts for the onboarding flow"
 - "Shape this idea before I commit to a brief"
 
-## When to Stop
+## When to stop
 
 Stop when the user can articulate the problem, the audience, and a rough shape, and when the open questions are listed rather than tangled. The sketch does not have to be complete, it has to be sharable.
 

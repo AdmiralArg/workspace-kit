@@ -6,7 +6,7 @@ description: >
 
 # Explore
 
-## Establishing the Work Folder and Slug
+## Establishing the work folder and slug
 
 Every artifact in this workflow lives at `<work-folder>/<slug>/<slug>-*.md`. Establish both before reading or writing anything.
 
@@ -33,13 +33,13 @@ Map the problem space broadly. The goal is a landscape document that captures wh
 
 Divergent. Expand the problem space. Resist the urge to converge or propose fixes. If the user jumps to solutions, acknowledge the idea, park it explicitly ("noted, we'll come back to that in ideate"), and redirect to the problem.
 
-## Before Asking Questions
+## Before asking questions
 
 Investigate before interrogating. Scan any existing `<work-folder>/` artifacts, project briefs, or reference material in the workspace for context. Only ask the user what evidence cannot answer.
 
 ## Process
 
-### 1. Hear the Situation
+### 1. Hear the situation
 
 Ask the user to describe what is going on in their own words. One open question is enough to start: "What's the situation?" or "What are you seeing?"
 
@@ -49,7 +49,7 @@ Listen for:
 - What triggered this exploration (a complaint, a metric, a hunch, a request from someone)
 - How long this has been going on
 
-### 2. Widen the Map
+### 2. Widen the map
 
 Once the initial picture is on the table, push outward. The user is the expert; help them see what they already know but haven't connected yet.
 
@@ -61,14 +61,14 @@ Once the initial picture is on the table, push outward. The user is the expert; 
 
 Do not run through these as a checklist. Follow the thread of conversation and ask what is natural next.
 
-### 3. Surface Assumptions
+### 3. Surface assumptions
 
 Name the assumptions you can see in what the user has described. Not to challenge them yet (that's Frame's job), but to make them visible.
 
 - "It sounds like you're assuming X. Is that right?"
 - "There's an implicit assumption here that [user group] cares about [thing]. Worth noting."
 
-### 4. Park Solutions
+### 4. Park solutions
 
 When solutions come up (and they will), capture them without exploring them:
 
@@ -76,7 +76,7 @@ When solutions come up (and they will), capture them without exploring them:
 
 Keep a running list of parked ideas. Include them in the landscape document so nothing is lost.
 
-### 5. Write the Landscape
+### 5. Write the landscape
 
 When the conversation has covered enough ground that the user can see the full shape of the problem, write the landscape document. Do not ask the user to write it. Synthesize what was discussed and present it for confirmation.
 
@@ -86,37 +86,37 @@ Save to `<work-folder>/<slug>/<slug>-landscape.md`.
 
 If no slug has been established, ask the user for a short project name and derive the slug from it (lowercase, hyphens).
 
-## Landscape Template
+## Landscape template
 
 ```markdown
-# [Project Name] Problem Landscape
+# [Project name] problem landscape
 
 ## Situation
 [What is happening, in plain language. One to three paragraphs.]
 
-## Who Is Affected
+## Who is affected
 [List of affected groups with a line on how each is affected differently.]
 
-## What We Know
+## What we know
 [Facts, observations, data points, things the user is confident about.]
 
-## What We Don't Know
+## What we don't know
 [Open questions, gaps in understanding, things that need research or data.]
 
 ## Assumptions
 [Implicit beliefs surfaced during the conversation. Not challenged yet, just made visible.]
 
-## Adjacent Problems
+## Adjacent problems
 [Related issues that connect to this one. Things that get harder or easier depending on how this is resolved.]
 
-## Previous Attempts
+## Previous attempts
 [What has been tried before and what happened. Skip if nothing has been tried.]
 
-## Parked Ideas
+## Parked ideas
 [Solution ideas that came up during exploration. Not evaluated yet, just captured for ideate.]
 ```
 
-## When to Stop
+## When to stop
 
 Stop when the user can see the full shape of the problem and the landscape covers more than what they walked in with. The document does not have to be exhaustive. It has to be broader than the user's initial framing.
 

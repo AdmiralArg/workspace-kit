@@ -6,7 +6,7 @@ description: >
 
 # Select
 
-## Establishing the Work Folder and Slug
+## Establishing the work folder and slug
 
 Every artifact in this workflow lives at `<work-folder>/<slug>/<slug>-*.md`. Establish both before reading or writing anything.
 
@@ -29,7 +29,7 @@ Never guess the work folder or the slug silently. If you cannot establish either
 
 Evaluate the concept directions against the problem frame and converge on a single recommendation. This phase has built-in critical challenge: the skill actively pushes back on the user's preference to make sure the choice is defensible.
 
-## Starting Context
+## Starting context
 
 Load these artifacts if they exist:
 1. `<work-folder>/<slug>/<slug>-concepts.md` - the directions to evaluate
@@ -43,13 +43,13 @@ Convergent with built-in challenge. The skill helps the user make a defensible c
 
 ## Process
 
-### 1. Ask for the User's Instinct
+### 1. Ask for the user's instinct
 
 Before any structured evaluation, ask: "Which direction are you leaning toward, and why?"
 
 This is important. The user's instinct carries information. But it also needs to be tested.
 
-### 2. Test the Favorite
+### 2. Test the favorite
 
 Whatever the user leans toward, challenge it against the problem frame:
 
@@ -61,7 +61,7 @@ Whatever the user leans toward, challenge it against the problem frame:
 
 Do not run through these as a checklist. Follow the thread. The point is to find the weak spots, not to disqualify the direction.
 
-### 3. Test the Runners-Up
+### 3. Test the runners-up
 
 Briefly revisit the other directions:
 
@@ -71,7 +71,7 @@ Briefly revisit the other directions:
 
 The goal is to make sure something valuable isn't being left on the table.
 
-### 4. Evaluate Feasibility and Risk
+### 4. Evaluate feasibility and risk
 
 For the leading direction:
 
@@ -80,7 +80,7 @@ For the leading direction:
 - "What has to go right for this to succeed?"
 - "Are there dependencies or prerequisites we need to be honest about?"
 
-### 5. Lock the Recommendation
+### 5. Lock the recommendation
 
 When the user can defend the choice and its tradeoffs, write the recommendation. Do not ask the user to write it. Synthesize the conversation and present it for confirmation.
 
@@ -90,50 +90,50 @@ The recommendation must include a structured handoff section that the production
 
 Save to `<work-folder>/<slug>/<slug>-recommendation.md`.
 
-## Recommendation Template
+## Recommendation template
 
 ```markdown
-# [Project Name] Concept Recommendation
+# [Project name] concept recommendation
 
-## Recommended Direction
+## Recommended direction
 [Name of the chosen direction and a one-paragraph description of what it is.]
 
-## Why This Direction
+## Why this direction
 [Why this one over the others. What makes it the strongest fit for the problem frame. Two to three paragraphs.]
 
-## What Was Rejected
+## What was rejected
 For each rejected direction:
-- **[Direction Name]**: [One to two sentences on why it was not chosen.]
+- **[Direction name]**: [One to two sentences on why it was not chosen.]
 
-## Key Risks
+## Key risks
 [The two to four biggest risks with this direction. For each: what the risk is, what would trigger it, and how it might be mitigated.]
 
-## Cheapest Test
+## Cheapest test
 [How to validate this direction with minimum effort before committing fully.]
 
-## Open Questions
+## Open questions
 [Anything that could not be resolved and should stay visible through the production flow.]
 
 ---
 
-## Handoff to Production Flow
+## Handoff to production flow
 
 This section is structured for the design-brief skill to pick up directly.
 
-### Problem Frame
+### Problem frame
 [Verbatim from the problem frame document, or a tightened version confirmed during Select.]
 
-### Chosen Direction
+### Chosen direction
 [The recommended direction restated as a solution description: what is being built, for whom, and why.]
 
-### Key Constraints
+### Key constraints
 [Scope boundaries, technical constraints, audience constraints, timeline constraints. Pulled from the full concept flow.]
 
-### Rejected Directions (Summary)
+### Rejected directions (summary)
 [One line per rejected direction with the reason. Prevents re-litigation in the brief phase.]
 ```
 
-## When to Stop
+## When to stop
 
 Stop when the user can state which direction they're going with and why, can name the biggest risk, and is satisfied that the other directions were considered fairly. The recommendation does not have to be certain. It has to be the best available choice given what is known.
 

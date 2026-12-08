@@ -11,6 +11,17 @@ Settings are in `workspace.yaml`. Active work lives in `{{work_folder}}/`, one s
 
 Write and change files with your file editing tool, not through shell commands. Text written through a shell skips the checks this workspace runs on new text, and often gets different line endings.
 
+### What a document says
+
+A document here is read later, by someone who was not in the session and wants to know what is true. Write for that reader.
+
+- **Facts, not weight.** Give the number, the name, the date or the example. A sentence that only says something is important, central or a challenge tells the reader nothing. Say what it does, or leave the sentence out.
+- **Name the relation.** Say that one thing owns, replaces, depends on or blocks another. "Related to" and "associated with" hide which.
+- **Name the source.** Say who said it and where, or which file or system shows it. "Stakeholders feel" and "it is widely agreed" need a name behind them.
+- **Unknowns in one place.** What is not known goes in the project's `context.md` as an open question. Do not write around a gap with "likely", "details are limited" or a guess. A guess worth keeping is labelled as a hypothesis. A field in `context.md` that nobody can answer yet stays as the template wrote it.
+- **Only the document.** No greeting, no "here is the brief", no offer of a next step, and no bracketed placeholder left from a template. What is meant for the user goes in the reply. The lint looks for these.
+- **Headings in sentence case.** One capital at the start, and on names.
+
 ### Before building
 
 **Unclear starts.** When a session opens with something not yet defined (a loose idea, a problem without a frame, no named deliverable, or a new project with no folder under `{{work_folder}}/`), do not start building. Say in one line what is unclear and offer the matching step: `concept-flow` when the problem itself is unclear or the user is thinking out loud about it, `riff` when there is a loose idea for something to build, `grill-me` when a direction is chosen but untested. Offer once, run it on yes, drop it if declined. Skip it for clearly scoped tasks and follow-ups.

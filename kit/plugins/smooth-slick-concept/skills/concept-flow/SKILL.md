@@ -4,9 +4,9 @@ description: >
   Takes a vague problem to a concept recommendation: explore, frame, ideate, select. Use whenever the user opens a topic without a clear task («vi skal jobbe med», «vi må se litt på», "we need to look at"), noodles on a problem, thinks out loud, is unsure what the real problem is, or weighs whether something is worth doing, even without saying concept or flow. Offer it before building. Also «jeg lurer på om», "I'm wondering whether", «noe skurrer», "run the concept flow".
 ---
 
-# Concept Flow
+# Concept flow
 
-## Establishing the Work Folder and Slug
+## Establishing the work folder and slug
 
 Every artifact in this workflow lives at `<work-folder>/<slug>/<slug>-*.md`. Establish both before reading or writing anything.
 
@@ -29,14 +29,14 @@ Never guess the work folder or the slug silently. If you cannot establish either
 
 Orchestrate the four-phase Double Diamond concept flow. Each phase must be completed and confirmed before moving to the next. Do not rush. The flow is designed to help the user think better and more precisely.
 
-## The Sequence
+## The sequence
 
 1. **Explore** (Diamond 1, diverge) - Map the problem space broadly.
 2. **Frame** (Diamond 1, converge) - Sharpen into a specific, defensible problem statement.
 3. **Ideate** (Diamond 2, diverge) - Generate multiple solution directions.
 4. **Select** (Diamond 2, converge) - Evaluate and converge on a recommendation.
 
-## Before Starting
+## Before starting
 
 Present the four phases briefly. Explain that the flow moves through two diamonds: first understanding the problem, then exploring solutions. Each diamond opens wide and then narrows.
 
@@ -47,7 +47,7 @@ Ask which phases to skip. Common skip patterns:
 
 Confirm the project slug before starting. The slug is used in every artifact filename.
 
-## During Each Phase
+## During each phase
 
 1. Announce the phase: what it does and what it produces
 2. Load and follow the corresponding skill completely. Do not summarize or abbreviate.
@@ -55,7 +55,7 @@ Confirm the project slug before starting. The slug is used in every artifact fil
 4. Confirm with the user before proceeding to the next phase
 5. Check whether prior outputs affect upcoming work before moving forward
 
-## Mid-Flow Returns
+## Mid-flow returns
 
 If the user resumes an interrupted flow, scan `<work-folder>/<slug>/` for completed artifacts. Identify the last completed phase and resume from the next incomplete one. Expected artifact filenames:
 
@@ -64,7 +64,7 @@ If the user resumes an interrupted flow, scan `<work-folder>/<slug>/` for comple
 - Phase 3 (Ideate): `<slug>-concepts.md`
 - Phase 4 (Select): `<slug>-recommendation.md`
 
-## After the Flow
+## After the flow
 
 When all four phases are complete, tell the user the concept flow is done and explain the bridge to the production flow:
 
@@ -72,7 +72,7 @@ When all four phases are complete, tell the user the concept flow is done and ex
 
 Do not auto-trigger design-brief.
 
-## Activation Examples
+## Activation examples
 
 - "Run the concept flow"
 - "Start the concept flow"

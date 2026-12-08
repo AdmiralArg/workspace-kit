@@ -58,9 +58,9 @@ Every artifact saves to `<work-folder>/<slug>/<slug>-<type>.md`:
 - `<slug>-tasks.md` (brief-to-tasks)
 - `<slug>-review.md` plus `screenshots/` (design-review)
 
-## Bridge from Concept Flow
+## Bridge from concept flow
 
-If the Smooth Slick Concept plugin has been used first, `design-brief` automatically picks up the concept recommendation artifact (`<slug>-recommendation.md`) and pre-populates Problem, Solution, Audience, and Out of Scope from it. No need to re-explain the concept decision.
+If the Smooth Slick Concept plugin has been used first, `design-brief` automatically picks up the concept recommendation artifact (`<slug>-recommendation.md`) and pre-populates Problem, Solution, Audience, and Out of scope from it. No need to re-explain the concept decision.
 
 ## Principles
 

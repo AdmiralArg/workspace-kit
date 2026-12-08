@@ -29,7 +29,7 @@ For OpenCode, run `python3 setup.py skills` from the workspace-kit folder. It pu
 | **ideate** | Diamond 2, diverge | Generates multiple solution directions. |
 | **select** | Diamond 2, converge | Evaluates directions and picks a recommendation. |
 
-## How It Works
+## How it works
 
 ```
 explore -> frame -> ideate -> select -> [hand off to production flow]
@@ -52,9 +52,9 @@ Every artifact saves to `<work-folder>/<slug>/<slug>-<type>.md`:
 - `<slug>-concepts.md` (ideate)
 - `<slug>-recommendation.md` (select)
 
-## Bridge to Production
+## Bridge to production
 
-The recommendation artifact ends with a structured "Handoff to Production Flow" section. If you also have the Smooth Slick Design plugin installed, running `design-brief` after the concept flow will pick up the problem frame, chosen direction, and constraints automatically.
+The recommendation artifact ends with a structured "Handoff to production flow" section. If you also have the Smooth Slick Design plugin installed, running `design-brief` after the concept flow will pick up the problem frame, chosen direction, and constraints automatically.
 
 ## Principles
 

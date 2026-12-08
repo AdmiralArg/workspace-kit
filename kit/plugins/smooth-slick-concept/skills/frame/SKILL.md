@@ -6,7 +6,7 @@ description: >
 
 # Frame
 
-## Establishing the Work Folder and Slug
+## Establishing the work folder and slug
 
 Every artifact in this workflow lives at `<work-folder>/<slug>/<slug>-*.md`. Establish both before reading or writing anything.
 
@@ -29,7 +29,7 @@ Never guess the work folder or the slug silently. If you cannot establish either
 
 Take a broad problem landscape and converge it into a sharp problem statement. This phase has built-in critical challenge: the skill actively pushes back on the user's thinking to make sure the right problem is being framed.
 
-## Starting Context
+## Starting context
 
 Load `<work-folder>/<slug>/<slug>-landscape.md` if it exists. If it does, treat it as the seed. The landscape tells you what territory has been mapped, what assumptions exist, and what is still unknown. Do not re-explore what Explore already covered.
 
@@ -41,7 +41,7 @@ Convergent with built-in challenge. The skill is a thinking partner, not a steno
 
 ## Process
 
-### 1. Identify Candidate Problems
+### 1. Identify candidate problems
 
 From the landscape (or the user's description), name the distinct problems you can see. There are usually several tangled together. List them explicitly:
 
@@ -49,7 +49,7 @@ From the landscape (or the user's description), name the distinct problems you c
 
 If the user says "all of them," push back: "If you had to pick one to solve first, which one? The others might follow, but the frame needs a spine."
 
-### 2. Challenge the Chosen Problem
+### 2. Challenge the chosen problem
 
 Once the user picks a direction, stress-test it. This is the core of Frame. Ask questions like:
 
@@ -62,21 +62,21 @@ Once the user picks a direction, stress-test it. This is the core of Frame. Ask 
 
 Do not run through these as a checklist. Follow the thread. Ask what is natural next. Stop challenging when the problem statement is sharp and the user can defend it.
 
-### 3. Define Success
+### 3. Define success
 
 Ask what success looks like, loosely. Not metrics (those come later), but the observable change:
 
 - "If we solve this well, what is different for the user?"
 - "How would you know it worked if you were watching someone use it?"
 
-### 4. Draw the Boundary
+### 4. Draw the boundary
 
 Define what is explicitly out of scope. This is as important as the problem itself:
 
 - "What are we deliberately not solving, even though it's related?"
 - "What would you say no to if someone tried to add it?"
 
-### 5. Write the Problem Frame
+### 5. Write the problem frame
 
 When the conversation has produced a sharp, defensible problem statement, write the artifact. Do not ask the user to write it. Synthesize what was discussed and present it for confirmation or adjustment.
 
@@ -84,34 +84,34 @@ When the conversation has produced a sharp, defensible problem statement, write 
 
 Save to `<work-folder>/<slug>/<slug>-problem-frame.md`.
 
-## Problem Frame Template
+## Problem frame template
 
 ```markdown
-# [Project Name] Problem Frame
+# [Project name] problem frame
 
-## Problem Statement
+## Problem statement
 [One to three sentences. Specific, human-centered, and defensible. Names who is affected and what the friction is.]
 
-## Why This Problem
+## Why this problem
 [Why this one, why now. What happens if it's not solved. What evidence supports that it matters.]
 
-## Who Is Affected
+## Who is affected
 [Primary audience. Secondary audiences if relevant. How they experience the problem differently.]
 
-## Success Looks Like
+## Success looks like
 [Observable change if the problem is solved well. Not metrics, but what is different.]
 
-## Out of Scope
+## Out of scope
 [What this frame deliberately excludes, with brief reasons.]
 
-## Assumptions We're Carrying
+## Assumptions we're carrying
 [Beliefs that underpin this frame. Pulled from Explore if available, sharpened here.]
 
-## Open Questions
+## Open questions
 [Anything that could not be resolved and should stay visible through the rest of the flow.]
 ```
 
-## When to Stop
+## When to stop
 
 Stop when the user can state the problem in one or two sentences and can defend why it matters, who it's for, and what it excludes. The frame does not have to be perfect. It has to be specific enough that two people reading it would agree on what is being solved.
 
